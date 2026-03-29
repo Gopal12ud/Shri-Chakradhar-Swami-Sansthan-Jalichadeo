@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shri Chakradhar Swami Sansthan Jalichadeo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-dark: #B8860B;
+            --gold-light: #FFD700;
+            --peacock-blue: #1E3A5F;
+            --peacock-green: #2E8B57;
+            --divine-blue: #4A90E2;
+            --cream: #FFF8DC;
+            --dark-bg: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .top-bar {
+            background: linear-gradient(135deg, var(--peacock-blue) 0%, #0f2744 100%);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+            text-align: center;
+            border-bottom: 2px solid var(--gold-primary);
+        }
+
+        .top-bar span {
+            margin: 0 20px;
+            color: var(--gold-light);
+        }
+
+        header {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f8f8 100%);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: var(--peacock-blue);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--gold-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--peacock-blue);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-dark);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            background: linear-gradient(135deg, #0f2744 0%, var(--peacock-blue) 50%, #1e3a5f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.1"/><circle cx="50" cy="50" r="20" fill="none" stroke="%23D4AF37" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 200px 200px;
+            opacity: 0.3;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-image-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid var(--gold-primary);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.5), 0 20px 60px rgba(0,0,0,0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-image-container::before {
+            content: 'ॐ';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 60px;
+            color: var(--gold-primary);
+            opacity: 0.8;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .date-badge {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(212, 175, 55, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            color: var(--peacock-blue);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(to bottom, #ffffff 0%, var(--cream) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '❦';
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            font-size: 100px;
+            color: var(--gold-primary);
+            opacity: 0.1;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border: 5px solid white;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid var(--gold-primary);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            background: var(--peacock-blue);
+            color: white;
+            position: relative;
+        }
+
+        .schedule .section-title {
+            color: var(--gold-light);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .schedule-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .schedule-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .schedule-card .time {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin: 10px 0;
+        }
+
+        .schedule-card .event {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 10px;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(30, 58, 95, 0.9), transparent);
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(135deg, var(--cream) 0%, #fff 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid var(--gold-primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--peacock-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f2744 0%, var(--peacock-blue) 100%);
+            color: white;
+            padding: 60px 20px 30px;
+            border-top: 4px solid var(--gold-primary);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .social-links a:hover {
+            background: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                width: 280px;
+                height: 280px;
+            }
+
+            .about-content,
+            .schedule-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Peacock feather decoration */
+        .peacock-feather {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--peacock-blue), var(--peacock-green));
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(-45deg);
+            opacity: 0.6;
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .peacock-feather:hover {
+            transform: rotate(-45deg) scale(1.1);
+            opacity: 1;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <span>🕉️ Ekadashi - Thursday, 2nd April 2026</span>
+        <span>🦚 Chandroday Time: 7:15 PM</span>
+        <span>🎵 Gita Jayanti - Friday, 22nd August 2026</span>
+        <span>🌸 Janmashtami - Wednesday, 12th August 2026</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-text">
+                    <h1>Shree Radha Krishna Temple</h1>
+                    <p>Divine Abode of Love & Devotion</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-image-container">
+                <img src="https://kimi-web-img.moonshot.cn/img/godsphoto.com/f768b25a95e1f0b6f8c0254933e58f81f209344e" alt="Lord Krishna" class="hero-image">
+            </div>
+            <h2>Jai Shree Krishna!</h2>
+            <p>Welcome to the divine abode of Lord Shree Krishna and Radha Rani. Experience the bliss of divine love, peace, and spiritual enlightenment at our sacred temple.</p>
+        </div>
+        <div class="date-badge">
+            30th March 2026<br>
+            <small>Shree Radha Krishna Temple</small>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Shree Radha Krishna Temple stands as a beacon of divine love and spiritual grace in the heart of the city. The deity of Lord Krishna, playing his enchanting flute, alongside his beloved Radha Rani, represents the eternal bond of divine love (Prem) that transcends all worldly boundaries.</p>
+                
+                <p>The temple was established over a century ago by a devoted saint who experienced the divine vision of Lord Krishna under a sacred peepal tree. Since then, it has grown from a small shrine to a magnificent temple complex that attracts thousands of devotees daily from across India and the world.</p>
+                
+                <p>Today, Shree Radha Krishna Temple is not only one of the most highly revered places of worship but also an institution actively engaged in social welfare, educational initiatives, and cultural preservation through the Shree Radha Krishna Seva Trust. The temple conducts daily prayers, special festivals like Janmashtami and Radhashtami, and various charitable activities for the upliftment of society.</p>
+                
+                <p>The sanctum sanctorum houses beautifully adorned deities of Radha-Krishna, surrounded by intricate marble work and golden embellishments that create an atmosphere of divine serenity. The temple bells, the fragrance of incense, and the melodious kirtans create an ethereal experience for every visitor.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.dollsofindia.com/f3c0679aaa4617188e76e0fb88b5ceafa6a1b9d4.jpg" alt="Radha Krishna Divine Love">
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="schedule">
+        <h2 class="section-title">Temple Schedule</h2>
+        <div class="schedule-grid">
+            <div class="schedule-card">
+                <h3>Daily Schedule</h3>
+                <div class="time">4:30 AM</div>
+                <div class="event">Mangala Aarti</div>
+                <div class="time">7:00 AM</div>
+                <div class="event">Shringar Darshan</div>
+                <div class="time">12:00 PM</div>
+                <div class="event">Raj Bhog Aarti</div>
+                <div class="time">7:00 PM</div>
+                <div class="event">Sandhya Aarti</div>
+                <div class="time">9:00 PM</div>
+                <div class="event">Shayan Darshan</div>
+            </div>
+            
+            <div class="schedule-card" style="position: relative;">
+                <span class="badge-new">New</span>
+                <h3>Upcoming Events</h3>
+                <div class="time">Apr 2</div>
+                <div class="event">Varuthini Ekadashi</div>
+                <div class="time">Apr 6</div>
+                <div class="event">Papmochani Ekadashi</div>
+                <div class="time">Apr 14</div>
+                <div class="event">Rama Navami</div>
+                <div class="time">Apr 21</div>
+                <div class="event">Vaishakha Begins</div>
+                <div class="time">May 4</div>
+                <div class="event">Mohini Ekadashi</div>
+            </div>
+            
+            <div class="schedule-card">
+                <h3>Yearly Festivals</h3>
+                <div class="time">Aug 12</div>
+                <div class="event">Janmashtami (Krishna's Birth)</div>
+                <div class="time">Sep 4</div>
+                <div class="event">Radhashtami (Radha's Appearance)</div>
+                <div class="time">Oct 21</div>
+                <div class="event">Sharad Purnima</div>
+                <div class="time">Nov 5</div>
+                <div class="event">Gopashtami</div>
+                <div class="time">Nov 23</div>
+                <div class="event">Kartik Purnima</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Temple Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🙏</div>
+                <h3>Special Pujas</h3>
+                <p>Book special pujas for prosperity, health, and success. Includes Abhishekam, Archana, and Deep Daan ceremonies performed by experienced priests.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎵</div>
+                <h3>Bhajan & Kirtan</h3>
+                <p>Join our daily bhajan sessions and experience the divine through melodious kirtans. Special programs every Saturday and festival days.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h3>Bhagavad Gita Classes</h3>
+                <p>Learn the eternal wisdom of the Bhagavad Gita through our daily discourses and weekend study circles for all age groups.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🍃</div>
+                <h3>Prasadam Distribution</h3>
+                <p>Receive blessed prasadam daily from 12 PM to 2 PM. Special feasts organized during festivals serving thousands of devotees.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💒</div>
+                <h3>Wedding Ceremonies</h3>
+                <p>Traditional Vedic wedding ceremonies conducted in our temple premises with all rituals and blessings of Radha-Krishna.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Charitable Hospital</h3>
+                <p>Free medical camps and healthcare services for the underprivileged through our associated charitable hospital and mobile clinics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Divine Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.dollsofindia.com/9dbb9e0056f419f84cfbb2d0fa2dd0eb8e906bb1.jpg" alt="Divine Love">
+                <div class="gallery-overlay">
+                    <h4>Divine Love</h4>
+                    <p>Radha Krishna eternal love</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/c4a64815aad00321b2ee0d9dca268106e6bd5964.jpg" alt="Krishna Idol">
+                <div class="gallery-overlay">
+                    <h4>Divine Flute</h4>
+                    <p>Lord Krishna playing bansuri</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/ca7c088fdbbec11a6754e9046b66021de00a285c.jpg" alt="Temple Deity">
+                <div class="gallery-overlay">
+                    <h4>Temple Deity</h4>
+                    <p>Beautifully adorned murti</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.crafttrip.in/1b4096bed48d758c66c0f7af85a98daa0e3f29d7.jpeg" alt="Peacock Feathers">
+                <div class="gallery-overlay">
+                    <h4>Peacock Grace</h4>
+                    <p>Symbol of Krishna's beauty</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Shree Radha Krishna Temple</p>
+                <p>123 Divine Path, Spiritual City</p>
+                <p>PIN: 411001, India</p>
+                <p>Phone: +91 20 2444 5555</p>
+                <p>Email: info@radhakrishnatemple.org</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#about">About Temple</a>
+                <a href="#schedule">Daily Schedule</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Photo Gallery</a>
+                <a href="#">Online Donation</a>
+                <a href="#">Volunteer</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Important Information</h4>
+                <a href="#">Dress Code</a>
+                <a href="#">Temple Rules</a>
+                <a href="#">How to Reach</a>
+                <a href="#">Nearby Accommodation</a>
+                <a href="#">FAQ</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <p>Follow us for daily darshan updates and spiritual messages</p>
+                <div class="social-links">
+                    <a href="#">f</a>
+                    <a href="#">t</a>
+                    <a href="#">in</a>
+                    <a href="#">yt</a>
+                </div>
+                <p style="margin-top: 20px; font-size: 12px;">
+                    Temple Timings:<br>
+                    4:30 AM - 1:00 PM<br>
+                    4:00 PM - 9:00 PM
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Shree Radha Krishna Temple. All Rights Reserved. | Designed with ❤️ for devotees</p>
+            <p style="margin-top: 10px; font-family: 'Cinzel', serif; color: var(--gold-primary);">Radhe Radhe! Jai Shree Krishna!</p>
+        </div>
+    </footer>
+
+    <!-- Peacock Feather Floating Button -->
+    <div class="peacock-feather" title="Back to Top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"></div>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.schedule-card, .service-card, .gallery-item, .about-content').forEach((el) => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Dynamic date update
+        const dateBadge = document.querySelector('.date-badge');
+        const today = new Date();
+        const options = { day: 'numeric', month: 'long', year: 'numeric' };
+        dateBadge.innerHTML = `${today.toLocaleDateString('en-GB', options)}<br><small>Shree Radha Krishna Temple</small>`;
+    </script>
+
+</body>
+</html>
